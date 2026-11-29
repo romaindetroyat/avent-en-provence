@@ -1,0 +1,8 @@
+# produits de l'assemblage (node build.mjs)
+dist/
+site/
+# pages brutes du relevé des messes
+outils/cache/
+node_modules/
+.vercel/
+.DS_Store

@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "SITE_URL=https://avent-en-provence.vercel.app/ node build.mjs",
+  "outputDirectory": "site"
+}

@@ -1,0 +1,33 @@
+<div class="wrap" lang="fr">
+  <header class="tete">
+    <div class="frontispice"><img src="art/frontispice.webp" alt="Enluminure : un village provençal perché, la nuit ; bergers et villageois descendent en procession, lanternes à la main, vers une étable éclairée, sous une grande étoile d’or."></div>
+    <div class="titre">
+      <div class="titre-texte">
+        <p class="surtitre">Livre d’heures de l’Avent · 2026 · Var</p>
+        <h1 class="dore">Avent <em>en</em> Provence</h1>
+        <div class="bout" aria-hidden="true"></div>
+        <p class="chapo">Vingt-six portes, du premier dimanche de l’Avent à la veille de Noël. Chaque jour, une enluminure s’ouvre sur la Parole, un saint, un lieu du Var à découvrir, les messes du jour près de chez vous, l’almanach et un sudoku.</p>
+      </div>
+      <div class="couronne" id="couronne"></div>
+    </div>
+    <div class="reglages">
+      <span><span class="lib" id="public-lib">Lecture</span>
+        <span class="segment" id="public" role="group" aria-labelledby="public-lib">
+          <button type="button" data-public="famille" aria-pressed="true">en famille</button>
+          <button type="button" data-public="adulte" aria-pressed="false">entre adultes</button>
+        </span></span>
+      <label class="commune-choix" for="commune-tete"><span class="lib">Ma commune</span>
+        <select id="commune-tete" class="commune-select"></select></label>
+    </div>
+  </header>
+
+  <main style="display:flex;flex-direction:column;gap:2.75rem">
+    <section class="verriere" id="verriere" aria-label="Les portes du calendrier"></section>
+    <article class="jour feuillet" id="jour" tabindex="-1" aria-label="Fiche du jour"></article>
+  </main>
+
+  <footer class="pied">
+    <div class="bout" aria-hidden="true"></div>
+  </footer>
+</div>
+<p class="annonce" id="annonce" role="status" hidden></p>

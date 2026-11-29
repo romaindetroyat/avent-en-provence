@@ -1,0 +1,6 @@
+🕯️ *Avent en Provence*
+
+Un calendrier de l’Avent à ouvrir chaque jour jusqu’à Noël. Derrière chaque porte, une enluminure et de quoi vivre la journée : l’Évangile, un saint, une prière, une église du Var à découvrir, les messes près de chez vous… et un sudoku.
+
+À ouvrir en famille, sur le téléphone :
+https://avent-en-provence.vercel.app
