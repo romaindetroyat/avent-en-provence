@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Avent en Provence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+DW+Pica+SC&family=IM+Fell+French+Canon:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Texturina:ital,opsz,wght@0,12..72,400..800;1,12..72,400..800&display=swap">
+<style>
+@page { size: A4; margin: 0; }
+:root {
+  --nuit: #0c1737; --lapis: #1d3c8f; --or: #caa450; --or-sombre: #8a651c; --velin: #fef7db;
+  --encre: #241a10; --encre-2: #6a573c; --rubrique: #a8201a;
+  --bout: repeating-linear-gradient(90deg, var(--lapis) 0 15px, var(--or) 15px 19px, var(--rubrique) 19px 34px, var(--or) 34px 38px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 210mm; height: 297mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page {
+  --bw: 25mm;
+  width: 210mm; height: 297mm; overflow: hidden;
+  color: var(--encre); background: var(--velin);
+  border: var(--bw) solid transparent; border-image: url("img/bordure.jpg") 226 213 234 241 / var(--bw) round;
+  box-shadow: inset 0 0 0 .6mm #b38d36, inset 0 0 0 1.2mm var(--velin), inset 0 0 0 1.5mm var(--lapis);
+  padding: 8mm 9mm 6mm;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  font-family: 'IM Fell DW Pica', Georgia, serif;
+}
+.frontispice {
+  width: 100%; padding: 1.4mm; background: url("img/or.jpg") center / 60mm;
+  border-radius: 40mm 40mm 1.5mm 1.5mm / 27mm 27mm 1.5mm 1.5mm;
+  box-shadow: inset 0 0 0 .25mm rgba(60, 35, 0, .55), 0 0 0 .25mm rgba(8, 14, 36, .9);
+}
+.frontispice img {
+  display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover;
+  border-radius: 38.8mm 38.8mm .6mm .6mm / 25.8mm 25.8mm .6mm .6mm; box-shadow: 0 0 0 .25mm rgba(20, 10, 0, .8);
+}
+.surtitre { margin: 7mm 0 0; font-family: 'IM Fell DW Pica SC', serif; font-size: 11.5pt; letter-spacing: .18em; color: var(--rubrique); }
+h1 {
+  margin: 2.5mm 0 0; font-family: 'Cinzel Decorative', serif; font-weight: 400; font-size: 39pt; line-height: 1.04; letter-spacing: .02em;
+  color: var(--nuit); white-space: nowrap;
+}
+h1 em { font-family: 'IM Fell French Canon', serif; font-style: italic; font-size: .6em; letter-spacing: 0; padding-inline: .08em; color: var(--rubrique); }
+.bout { margin-top: 4.5mm; height: 1.7mm; width: 62mm; background: var(--bout); background-size: 10mm 100%; border-radius: .3mm; box-shadow: 0 0 0 .25mm rgba(8, 14, 36, .8), 0 0 0 .5mm rgba(202, 164, 80, .5); }
+.chapo { margin: 6.5mm 0 0; font-size: 15.4pt; line-height: 1.36; text-align: left; hyphens: auto; }
+.chapo img { float: left; width: 27mm; height: 27mm; margin: .6mm 3.2mm 0 -.6mm; mix-blend-mode: multiply; }
+.chapo .incipit { font-family: 'IM Fell DW Pica SC', serif; letter-spacing: .06em; }
+.appel { margin-block: auto; width: 100%; display: grid; grid-template-columns: 54mm 1fr; gap: 7mm; align-items: center; text-align: left; }
+.qr { padding: 3mm; background: #fffdf2; box-shadow: 0 0 0 .5mm var(--nuit), 0 0 0 1.1mm var(--velin), 0 0 0 1.6mm #b38d36; }
+.qr img { display: block; width: 100%; }
+.appel h2 { margin: 0; font-family: 'Texturina', serif; font-weight: 600; font-size: 20pt; line-height: 1.05; color: var(--rubrique); white-space: nowrap; }
+.appel h2::before { content: "¶ "; font-family: 'IM Fell DW Pica', serif; font-weight: 400; color: var(--lapis); }
+.appel p { margin: 2.6mm 0 0; font-size: 13.6pt; line-height: 1.3; }
+.appel .adresse { margin-top: 3mm; font-family: 'Texturina', serif; font-weight: 600; font-size: 14pt; color: var(--nuit); letter-spacing: .01em; }
+.fleuron { margin: 0; color: var(--rubrique); font-size: 15pt; line-height: 1; letter-spacing: .5em; padding-left: .5em; }
+.fleuron i { color: var(--lapis); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="frontispice"><img src="img/frontispice.jpg" alt="Enluminure : un village provençal perché, la nuit ; bergers et villageois descendent en procession, lanternes à la main, vers une étable éclairée, sous une grande étoile d’or."></div>
+  <p class="surtitre">Livre d’heures de l’Avent · 2026 · Var</p>
+  <h1>Avent <em>en</em> Provence</h1>
+  <div class="bout"></div>
+  <p class="chapo"><img src="img/l-D.jpg" alt=""><span class="incipit">Du premier dimanche</span> de l’Avent à la veille de Noël, vingt-six portes à ouvrir. Chaque jour, une enluminure se découvre, et avec elle l’Évangile, un saint, une prière, une église du Var à connaître, les messes du jour près de chez vous, l’almanach et un sudoku.</p>
+  <div class="appel">
+    <div class="qr"><img src="qr-affichette.svg" alt="Code à viser avec le téléphone pour ouvrir le calendrier"></div>
+    <div>
+      <h2>Pour ouvrir le calendrier</h2>
+      <p>Visez ce carré avec l’appareil photo de votre téléphone, en famille ou entre amis, chaque jour jusqu’à Noël.</p>
+      <p class="adresse">avent-en-provence.vercel.app</p>
+    </div>
+  </div>
+  <p class="fleuron" aria-hidden="true">❦<i>❦</i>❦</p>
+</div>
+</body>
+</html>
