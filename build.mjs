@@ -14,6 +14,7 @@ const tete = `<title>Avent en Provence</title>
 <style>
 ${lire('style.css')}</style>`;
 const scripts = `<script>
+const ADRESSE_PUBLIQUE = ${JSON.stringify(SITE_URL || 'https://avent-en-provence.vercel.app/')};
 ${lire('communes.js')}
 ${lire('data.js')}
 ${lire('lieux.js')}
@@ -57,6 +58,9 @@ cpSync(new URL('./art/', import.meta.url), new URL('./site/art/', import.meta.ur
 cpSync(new URL('./art/', import.meta.url), new URL('./dist/art/', import.meta.url), { recursive: true });
 for (const d of ['site', 'dist']) cpSync(new URL('./messes.json', import.meta.url), new URL('./' + d + '/messes.json', import.meta.url));
 cpSync(new URL('./icones/', import.meta.url), new URL('./site/icones/', import.meta.url), { recursive: true });
+// à partager : l'affichette à imprimer et le QR code du site
+for (const [de, vers] of [['affichette-a4.pdf', 'affichette.pdf'], ['affichette-a4.jpg', 'affichette.jpg'], ['qr-code.png', 'qr-code.png'], ['qr-code.svg', 'qr-code.svg']])
+  cpSync(new URL('./partage/' + de, import.meta.url), new URL('./site/' + vers, import.meta.url));
 writeFileSync(new URL('./site/manifest.webmanifest', import.meta.url), JSON.stringify({
   name: 'Avent en Provence', short_name: 'Avent', description: DESCRIPTION, lang: 'fr',
   start_url: './', scope: './', display: 'standalone', background_color: '#0c1737', theme_color: '#0c1737',

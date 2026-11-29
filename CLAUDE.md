@@ -15,6 +15,8 @@ Elle vaut pour tout livrable, pas seulement ce projet : page web, artefact, docu
 ## Projet « Avent en Provence »
 
 - Sources dans `src/`, assemblage par `node build.mjs` vers `dist/` (version publiée en artefact) et `site/` (version autonome).
-- Horaires des messes : `python3 outils/releve_messes.py` refait le relevé et réécrit `messes.json` ; à relancer avant chaque republication.
+- Horaires des messes : relevés chaque nuit par GitHub (`.github/workflows/releve-messes.yml`), qui enregistre `messes.json` sur `main` quand un horaire change. À la main : `python3 outils/releve_messes.py`.
 - Mode de relecture : ajouter `#apercu` à l'adresse de la page pour ouvrir toutes les portes.
-- En ligne : https://avent-en-provence.vercel.app (projet Vercel `avent-en-provence`). Pour republier : `SITE_URL=https://avent-en-provence.vercel.app/ node build.mjs`, puis `VERCEL_TEAM_ID=… python3 outils/deployer.py`.
+- Chaque jour a son adresse (`…/#6-decembre`) ; les liens de partage WhatsApp de la page s'appuient dessus.
+- `partage/` : texte WhatsApp, QR code, affichette (`node outils/affichette.mjs` la refabrique).
+- En ligne : https://avent-en-provence.vercel.app (projet Vercel `avent-en-provence`, relié au dépôt GitHub). Publier = pousser sur `main` ; les autres branches ont une prévisualisation. Secours manuel : `SITE_URL=https://avent-en-provence.vercel.app/ node build.mjs`, puis `VERCEL_TEAM_ID=… python3 outils/deployer.py`.

@@ -307,6 +307,13 @@ details p { margin-top: .6rem; color: var(--encre-2); }
 .pied { display: flex; flex-direction: column; gap: .7rem; color: var(--creme-2); text-align: center; align-items: center; font-style: italic; }
 .pied p { max-width: 46rem; }
 .pied .bout { width: 12rem; }
+.pied-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem 2.5rem; margin: .4rem 0 0; }
+.lien-or, .partage .lien { font-family: var(--f-forme); font-style: normal; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; border: 0; }
+.lien-or { font-size: 1.3rem; color: var(--or-clair); text-decoration-color: var(--or); }
+.lien-or:hover { color: #fff6d8; text-decoration-color: var(--or-clair); }
+.partage { text-align: center; text-wrap: balance; }
+.feuillet .partage a.lien { font-size: 1.3rem; color: var(--rubrique); text-decoration-color: rgba(168, 32, 26, .45); }
+.feuillet .partage a.lien:hover { color: var(--lapis); text-decoration-color: var(--lapis); }
 .annonce {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   background: var(--velin); color: var(--encre); padding: .6rem 1.2rem; font-family: var(--f-canon); font-style: italic;

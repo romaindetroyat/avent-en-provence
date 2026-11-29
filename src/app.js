@@ -243,6 +243,7 @@
       lu.svg + ' La lune est ' + lu.phrase + ', éclairée à <b>' + lu.ill + ' %</b>. C’est le <b>' + jourAnnee(j.d) + 'e</b> jour de l’année, et Noël ' + (noel === 1 ? 'est <b>demain</b>' : 'vient dans <b>' + noel + ' jours</b>') + '.</p>' +
       (j.dicton ? '<p class="dicton">' + esc(j.dicton) + '</p>' : '') + '</section>';
     s += '<section class="bloc"><h3>Le sudoku du jour</h3><div id="sdk-zone" class="sdk-zone"></div></section>';
+    s += '<p class="partage"><a class="lien" href="' + esc(whatsapp(textePartageJour(j, lieu))) + '" target="_blank" rel="noopener">☞ Envoyer cette porte par WhatsApp</a></p>';
     s += '<p class="fleuron" aria-hidden="true">❦<i>❦</i>❦</p>';
     zone.innerHTML = s;
     chargerSudoku(j); majSudoku(false); majMesses();
@@ -321,16 +322,33 @@
     const a = $('#annonce'); a.textContent = txt; a.hidden = false;
     clearTimeout(minuterie); minuterie = setTimeout(() => { a.hidden = true; }, 3500);
   }
+  /* ---------- Adresses et partage ---------- */
+  /* chaque jour a son adresse (…/#6-decembre), qui ouvre directement sa porte */
+  const MOIS_ANCRE = { '11': 'novembre', '12': 'decembre' };
+  const ancre = j => (+j.d.slice(8)) + '-' + MOIS_ANCRE[j.d.slice(5, 7)];
+  const jourDeLAncre = h => JOURS.findIndex(j => '#' + ancre(j) === h);
+  const whatsapp = texte => 'https://wa.me/?text=' + encodeURIComponent(texte);
+  const TEXTE_PARTAGE = '🕯️ *Avent en Provence*\n\nUn calendrier de l’Avent à ouvrir chaque jour jusqu’à Noël. Derrière chaque porte, une enluminure et de quoi vivre la journée : l’Évangile, un saint, une prière, une église du Var à découvrir, les messes près de chez vous… et un sudoku.\n\nÀ ouvrir en famille, sur le téléphone :\n' + ADRESSE_PUBLIQUE;
+  function textePartageJour(j, lieu) {
+    return '🕯️ *Avent en Provence* · ' + dateLongue(j.d).toLowerCase() + '\n\n✨ ' + j.img + '\n🙏 ' + j.saint.nom +
+      (lieu ? '\n⛪ ' + lieu.nom + ', ' + lieu.commune : '') + '\n\nLa porte du jour est ouverte :\n' + ADRESSE_PUBLIQUE + '#' + ancre(j);
+  }
+  function suivreAdresse(defiler) {
+    if (location.hash === '#apercu' && !etat.apercu) { etat.apercu = true; rendreEntete(); rendreVerriere(); rendreJour(); }
+    const i = jourDeLAncre(location.hash);
+    if (i >= 0) ouvrir(i, defiler);
+  }
   function ouvrir(i, defiler) {
     const j = JOURS[i]; if (!j) return;
     if (!disponible(j)) { annoncer('Cette porte s’ouvrira le ' + dateLongue(j.d).toLowerCase() + '.'); return; }
     const neuf = !estOuvert(j);
     if (neuf) { etat.ouverts.push(j.d); store.set('ouverts', etat.ouverts); }
     etat.courant = i; store.set('courant', i);
+    if (!etat.apercu) { try { history.replaceState(null, '', '#' + ancre(j)); } catch (e) { /* adresse non modifiable ici */ } }
     rendreVerriere(); rendreJour();
     if (neuf) { const b = $('.porte[data-jour="' + i + '"]'); if (b) b.classList.add('vient-d-ouvrir'); }
     if (defiler) {
-      const z = $('#jour'), doux = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const z = $('#jour'), doux = defiler !== 'net' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       z.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' }); z.focus({ preventScroll: true });
     }
   }
@@ -359,13 +377,23 @@
     } else if (/^[1-9]$/.test(e.key) && +e.key <= N) { poser(+e.key); e.preventDefault(); }
     else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { poser(0); e.preventDefault(); }
   });
-  window.addEventListener('hashchange', () => { etat.apercu = location.hash === '#apercu'; rendreEntete(); rendreVerriere(); rendreJour(); });
+  window.addEventListener('hashchange', () => suivreAdresse(true));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
     const d = aujourdhui(); if (d !== etat.jourJ) { etat.jourJ = d; rendreEntete(); rendreVerriere(); }
   });
 
   rendreEntete(); rendreCommuneTete(); rendreVerriere(); rendreJour();
+  $('#partager').href = whatsapp(TEXTE_PARTAGE);
+  $('#affichette').href = ADRESSE_PUBLIQUE + 'affichette.pdf';
+  suivreAdresse('net');
+  if (jourDeLAncre(location.hash) >= 0 && document.readyState !== 'complete') {
+    /* arrivée par l'adresse d'un jour : une fois images et caractères chargés, la fiche a pu glisser ; on la remet sous les yeux */
+    let touche = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => window.addEventListener(t, () => { touche = true; }, { once: true, passive: true }));
+    Promise.all([new Promise(r => window.addEventListener('load', r, { once: true })), document.fonts ? document.fonts.ready : null])
+      .then(() => { if (!touche) $('#jour').scrollIntoView({ block: 'start' }); });
+  }
   fetch('messes.json').then(r => r.ok ? r.json() : Promise.reject(new Error('indisponible')))
     .then(d => { MESSES = d; indexerMesses(); messesEtat = 'ok'; majMesses(); })
     .catch(() => { messesEtat = 'erreur'; majMesses(); });
